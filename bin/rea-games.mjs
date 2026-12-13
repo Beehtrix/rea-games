@@ -181,7 +181,19 @@ async function main() {
       if (game !== "all" && listGames(root).includes(game)) {
         try { known = loadGame(root, game).meta.ports; } catch {}
       }
-      console.error(`--port needs a value${known ? ` (${game} has: ${Object.keys(known).join(", ") || "none"})` : ""}`);
+      // Without a game name there is no single game to read, so list the ports
+      // every game offers together; that is the form people type most (#437).
+      let label = known ? ` (${game} has: ${Object.keys(known).join(", ") || "none"})` : "";
+      if (game === "all") {
+        const seen = [];
+        for (const name of listGames(root)) {
+          let ports = null;
+          try { ports = loadGame(root, name).meta.ports; } catch { continue; }
+          for (const port of Object.keys(ports || {})) if (!seen.includes(port)) seen.push(port);
+        }
+        if (seen.length) label = ` (all games have: ${seen.join(", ")})`;
+      }
+      console.error(`--port needs a value${label}`);
       process.exitCode = 2;
       return;
     }
