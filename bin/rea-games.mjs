@@ -191,7 +191,7 @@ async function main() {
           try { ports = loadGame(root, name).meta.ports; } catch { continue; }
           for (const port of Object.keys(ports || {})) if (!seen.includes(port)) seen.push(port);
         }
-        if (seen.length) label = ` (all games have: ${seen.join(", ")})`;
+        if (seen.length) label = ` (ports: ${seen.join(", ")})`;
       }
       console.error(`--port needs a value${label}`);
       process.exitCode = 2;

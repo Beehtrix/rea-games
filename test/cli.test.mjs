@@ -354,10 +354,10 @@ test("verify all --port names the ports the games have", () => {
   withRoot(games, (r) => {
     const all = r.run("verify", "all", "--port");
     assert.equal(all.status, 2);
-    assert.equal(all.stderr.trim(), "--port needs a value (all games have: web, other, godot)");
+    assert.equal(all.stderr.trim(), "--port needs a value (ports: web, other, godot)");
     const bare = r.run("verify", "--port");
     assert.equal(bare.status, 2);
-    assert.equal(bare.stderr.trim(), "--port needs a value (all games have: web, other, godot)");
+    assert.equal(bare.stderr.trim(), "--port needs a value (ports: web, other, godot)");
   });
 });
 
