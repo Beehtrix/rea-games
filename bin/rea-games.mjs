@@ -191,7 +191,9 @@ async function main() {
           try { ports = loadGame(root, name).meta.ports; } catch { continue; }
           for (const port of Object.keys(ports || {})) if (!seen.includes(port)) seen.push(port);
         }
-        if (seen.length) label = ` (ports: ${seen.join(", ")})`;
+        // Sorted, so the list reads the same whatever order the games load in,
+        // and deduplicated by the loop above (#437).
+        if (seen.length) label = ` (ports: ${seen.sort().join(", ")})`;
       }
       console.error(`--port needs a value${label}`);
       process.exitCode = 2;
